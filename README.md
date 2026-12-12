@@ -4,9 +4,8 @@ Application de gestion d'un championnat de basketball : équipes, joueurs, entra
 matchs et feuilles de statistiques. Elle calcule les moyennes des joueurs, établit le
 classement des équipes et compare les performances.
 
-**État actuel : Phase 1 (conception).** Toutes les classes sont déclarées et compilent ;
-les constructeurs, accesseurs et mutateurs sont implémentés. Les méthodes marquées
-`// TODO Phase 2` seront programmées lors de la phase 2.
+Toutes les fonctionnalités sont programmées. Le `main`
+montre chaque exigence du cahier des charges (E1 à E9) dans une section titrée.
 
 ---
 
@@ -112,9 +111,15 @@ Postes acceptés : `Meneur`, `Arriere`, `Ailier`, `AilierFort`, `Pivot`. Dates a
 
 ---
 
-## Prévu pour la Phase 2
+## Fonctionnalités 
 
-- Enregistrement des résultats : mise à jour des équipes, entraîneurs et joueurs.
-- Lecture des fichiers de `donnees/` et sauvegarde du classement.
-- Classement des équipes et meilleurs marqueurs avec `std::sort`.
-- Respect des multiplicités 0..1 : un joueur ou un entraîneur dans une seule équipe (transferts).
+- Chargement de `donnees/` : 4 équipes, 4 entraîneurs, 20 joueurs, 6 matchs avec feuilles de stats.
+- Enregistrement des résultats : bilans des équipes et des entraîneurs, totaux des joueurs.
+- Contrôles : pas de match nul, score égal au total de la feuille de stats, joueur appartenant à l'une des deux équipes.
+- Classement des équipes, meilleurs marqueurs, MVP de chaque match, comparaison de deux joueurs.
+- Transfert d'un joueur (agrégation) et sauvegarde du classement dans `donnees/classement.txt`.
+
+## Limites connues
+
+- Un joueur ou un entraîneur pourrait être ajouté à deux équipes (multiplicité 0..1 non garantie).
+- Une feuille de stats incohérente est signalée à la ligne `MATCH` suivante dans `matchs.txt`.
