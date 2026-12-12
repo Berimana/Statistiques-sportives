@@ -1,0 +1,21 @@
+# equipe;nom;prenom;age;numero;poste;taille
+Lions de Paris;Diallo;Moussa;24;7;Meneur;188
+Lions de Paris;Laurent;Hugo;27;11;Arriere;194
+Lions de Paris;Petit;Enzo;22;23;Ailier;201
+Lions de Paris;Traore;Ibrahim;29;34;AilierFort;206
+Lions de Paris;Kone;Yannick;31;12;Pivot;213
+Aigles de Lyon;Bernard;Lucas;26;3;Meneur;185
+Aigles de Lyon;Fontaine;Theo;23;9;Arriere;196
+Aigles de Lyon;Ndiaye;Cheikh;28;15;Ailier;203
+Aigles de Lyon;Roux;Mathis;25;21;AilierFort;207
+Aigles de Lyon;Okafor;Samuel;30;33;Pivot;216
+Requins de Marseille;Benali;Rayan;21;1;Meneur;183
+Requins de Marseille;Garcia;Nicolas;30;8;Arriere;192
+Requins de Marseille;Camara;Amadou;26;14;Ailier;200
+Requins de Marseille;Leroy;Antoine;27;25;AilierFort;205
+Requins de Marseille;Sy;Mamadou;24;44;Pivot;211
+Ours de Grenoble;Dupuis;Maxime;28;5;Meneur;187
+Ours de Grenoble;Faure;Julien;25;10;Arriere;195
+Ours de Grenoble;Mendy;Pierre;23;17;Ailier;202
+Ours de Grenoble;Blanc;Romain;32;30;AilierFort;208
+Ours de Grenoble;Kante;Oumar;26;50;Pivot;214

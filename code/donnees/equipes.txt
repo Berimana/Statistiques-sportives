@@ -1,0 +1,5 @@
+# nom;ville
+Lions de Paris;Paris
+Aigles de Lyon;Lyon
+Requins de Marseille;Marseille
+Ours de Grenoble;Grenoble

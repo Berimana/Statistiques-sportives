@@ -1,0 +1,24 @@
+# MATCH;date;equipeDomicile;equipeExterieur;scoreDomicile;scoreExterieur
+# PERF;equipe;numero;minutes;points;rebonds;passes   (lignes du match qui precede)
+MATCH;2026-10-03;Lions de Paris;Aigles de Lyon;88;82
+PERF;Lions de Paris;7;34;18;3;9
+PERF;Lions de Paris;11;32;16;4;3
+PERF;Lions de Paris;23;30;14;6;2
+PERF;Lions de Paris;34;31;17;9;1
+PERF;Lions de Paris;12;29;23;12;1
+PERF;Aigles de Lyon;3;35;20;4;7
+PERF;Aigles de Lyon;9;33;15;3;2
+PERF;Aigles de Lyon;15;30;12;7;3
+PERF;Aigles de Lyon;21;28;11;8;1
+PERF;Aigles de Lyon;33;32;24;13;2
+MATCH;2026-10-04;Requins de Marseille;Ours de Grenoble;75;79
+PERF;Requins de Marseille;1;33;14;2;8
+PERF;Requins de Marseille;8;31;19;3;4
+PERF;Requins de Marseille;14;30;12;6;3
+PERF;Requins de Marseille;25;29;10;7;2
+PERF;Requins de Marseille;44;32;20;11;1
+PERF;Ours de Grenoble;5;34;16;3;10
+PERF;Ours de Grenoble;10;32;21;4;3
+PERF;Ours de Grenoble;17;30;13;5;2
+PERF;Ours de Grenoble;30;27;9;8;2
+PERF;Ours de Grenoble;50;31;20;14;1

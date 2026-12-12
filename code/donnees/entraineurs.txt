@@ -1,0 +1,5 @@
+# equipe;nom;prenom;age;anneesExperience
+Lions de Paris;Lefevre;Bernard;52;18
+Aigles de Lyon;Moreau;Claire;45;12
+Requins de Marseille;Haddad;Karim;48;15
+Ours de Grenoble;Girard;Thomas;39;6

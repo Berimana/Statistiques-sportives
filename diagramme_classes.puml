@@ -1,0 +1,142 @@
+@startuml
+' Diagramme de classes - Statistiques de basketball (Phase 1)
+' A coller sur https://www.plantuml.com/plantuml ou dans draw.io (Arrange > Insert > Advanced > PlantUML)
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+abstract class Personne {
+  # nom : string
+  # prenom : string
+  - id : int
+  - age : int
+  - {static} compteur : int
+  + Personne(nom, prenom, age)
+  + getNomComplet() : string
+  + setAge(age : int) : void
+  + {abstract} getRole() : string
+  + afficher(os : ostream&) : void
+  + {static} getNombrePersonnes() : int
+  # {static} verifierIntervalle(v, min, max, champ) : int
+}
+
+enum Poste {
+  Meneur
+  Arriere
+  Ailier
+  AilierFort
+  Pivot
+}
+
+class Joueur {
+  - numero : int
+  - poste : Poste
+  - taille : int
+  - matchsJoues : int
+  - totalPoints : int
+  - totalRebonds : int
+  - totalPasses : int
+  + Joueur(nom, prenom, age, numero, poste = Ailier, taille = 200)
+  + setNumero(numero : int) : void
+  + getNomMaillot() : string
+  + ajouterPerformance(perf : const PerformanceMatch&) : void
+  + moyennePoints() : double
+  + evaluation() : double
+  + getRole() : string
+  + afficher(os : ostream&) : void
+  + operator==(autre : const Joueur&) : bool
+  + operator<(autre : const Joueur&) : bool
+}
+
+class Entraineur {
+  - anneesExperience : int
+  - victoires : int
+  - defaites : int
+  + Entraineur(nom, prenom, age, anneesExperience = 0)
+  + enregistrerResultat(victoire : bool) : void
+  + pourcentageVictoires() : double
+  + getRole() : string
+  + afficher(os : ostream&) : void
+}
+
+class Equipe {
+  - nom : string
+  - ville : string
+  - entraineur : Entraineur*
+  - joueurs : vector<Joueur*>
+  - victoires : int
+  - defaites : int
+  - pointsMarques : int
+  - pointsEncaisses : int
+  + {static} EFFECTIF_MAX : size_t = 15
+  + Equipe(nom, ville)
+  + ajouterJoueur(j : Joueur*) : void
+  + retirerJoueur(numero : int) : void
+  + trouverJoueur(numero : int) : Joueur*
+  + enregistrerResultat(marques, encaisses) : void
+  + pourcentageVictoires() : double
+  + differentiel() : int
+  + operator==(autre : const Equipe&) : bool
+  + operator<(autre : const Equipe&) : bool
+}
+
+class Match {
+  - domicile : Equipe*
+  - exterieur : Equipe*
+  - date : string
+  - scoreDomicile : int
+  - scoreExterieur : int
+  - joue : bool
+  - performances : vector<PerformanceMatch>
+  + Match(domicile, exterieur, date)
+  + ajouterPerformance(p : const PerformanceMatch&) : void
+  + enregistrerResultat(scoreDom, scoreExt) : void
+  + getVainqueur() : Equipe*
+  + meilleurePerformance() : const PerformanceMatch*
+  + operator<(autre : const Match&) : bool
+}
+
+class PerformanceMatch {
+  - joueur : Joueur*
+  - minutes : int
+  - points : int
+  - rebonds : int
+  - passes : int
+  + PerformanceMatch(joueur : Joueur*)
+  + PerformanceMatch(joueur, minutes, points, rebonds, passes)
+  + evaluation() : int
+  + operator<(autre : const PerformanceMatch&) : bool
+}
+
+class Championnat {
+  - nom : string
+  - saison : string
+  - personnes : vector<unique_ptr<Personne>>
+  - equipes : vector<unique_ptr<Equipe>>
+  - matchs : vector<Match>
+  + Championnat(nom, saison)
+  + creerEquipe(nom, ville) : Equipe*
+  + creerJoueur(equipe : Equipe&, ...) : Joueur*
+  + creerEntraineur(equipe : Equipe&, ...) : Entraineur*
+  + ajouterMatch(m : Match) : void
+  + chargerDonnees(dossier : const string&) : void
+  + sauvegarderClassement(fichier : const string&) : void
+  + classement() : vector<Equipe*>
+  + meilleursMarqueurs(n : size_t) : vector<Joueur*>
+  + afficherPersonnes(os : ostream&) : void
+}
+
+Personne <|-- Joueur
+Personne <|-- Entraineur
+Joueur --> "1" Poste
+
+Championnat "1" *-- "0..*" Personne : possède
+Championnat "1" *-- "0..*" Equipe : possède
+Championnat "1" *-- "0..*" Match : possède
+
+Equipe "0..1" o-- "0..15" Joueur : effectif
+Equipe "0..1" --> "0..1" Entraineur : dirigée par
+Match "0..*" --> "2" Equipe : oppose
+Match "1" *-- "0..*" PerformanceMatch : feuille de stats
+PerformanceMatch "0..*" --> "1" Joueur : concerne
+@enduml
