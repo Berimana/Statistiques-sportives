@@ -17,8 +17,9 @@ void Entraineur::setAnneesExperience(int annees) {
     anneesExperience = verifierIntervalle(annees, 0, 60, "anneesExperience");
 }
 
-void Entraineur::enregistrerResultat(bool /*victoire*/) {
-    // TODO Phase 2 : incrémenter victoires ou defaites
+void Entraineur::enregistrerResultat(bool victoire) {
+    if (victoire) ++victoires;
+    else          ++defaites;
 }
 
 double Entraineur::pourcentageVictoires() const {

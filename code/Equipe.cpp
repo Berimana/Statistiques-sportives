@@ -1,6 +1,7 @@
 #include "Equipe.h"
 #include "Entraineur.h"
 #include "Joueur.h"
+#include <algorithm>
 #include <stdexcept>
 
 Equipe::Equipe(const std::string& nom, const std::string& ville)
@@ -42,18 +43,30 @@ void Equipe::ajouterJoueur(Joueur* j) {
     joueurs.push_back(j);
 }
 
-void Equipe::retirerJoueur(int /*numero*/) {
-    // TODO Phase 2 : retirer du vecteur le joueur portant ce numéro
+void Equipe::retirerJoueur(int numero) {
+    auto it = std::find_if(joueurs.begin(), joueurs.end(),
+                           [numero](const Joueur* j) { return j->getNumero() == numero; });
+    if (it == joueurs.end()) {
+        throw std::invalid_argument("Aucun joueur #" + std::to_string(numero) + " dans " + nom);
+    }
+    joueurs.erase(it);   // agrégation : on retire le lien, le joueur continue d'exister
 }
 
-Joueur* Equipe::trouverJoueur(int /*numero*/) const {
-    // TODO Phase 2 : parcourir joueurs et renvoyer celui qui porte ce numéro
-    return nullptr;
+Joueur* Equipe::trouverJoueur(int numero) const {
+    for (Joueur* j : joueurs) {
+        if (j->getNumero() == numero) return j;
+    }
+    return nullptr;   // nullptr = "pas trouvé", à tester par l'appelant
 }
 
 // --- Résultats ---
-void Equipe::enregistrerResultat(int /*marques*/, int /*encaisses*/) {
-    // TODO Phase 2 : mettre à jour victoires/defaites et points marqués/encaissés
+void Equipe::enregistrerResultat(int marques, int encaisses) {
+    if (marques < 0 || encaisses < 0) throw std::invalid_argument("Score negatif pour " + nom);
+    if (marques == encaisses) throw std::invalid_argument("Pas de match nul au basketball");
+    if (marques > encaisses) ++victoires;
+    else                     ++defaites;
+    pointsMarques   += marques;
+    pointsEncaisses += encaisses;
 }
 
 double Equipe::pourcentageVictoires() const {

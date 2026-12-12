@@ -1,24 +1,68 @@
 # MATCH;date;equipeDomicile;equipeExterieur;scoreDomicile;scoreExterieur
 # PERF;equipe;numero;minutes;points;rebonds;passes   (lignes du match qui precede)
 MATCH;2026-10-03;Lions de Paris;Aigles de Lyon;88;82
-PERF;Lions de Paris;7;34;18;3;9
-PERF;Lions de Paris;11;32;16;4;3
-PERF;Lions de Paris;23;30;14;6;2
-PERF;Lions de Paris;34;31;17;9;1
-PERF;Lions de Paris;12;29;23;12;1
-PERF;Aigles de Lyon;3;35;20;4;7
-PERF;Aigles de Lyon;9;33;15;3;2
-PERF;Aigles de Lyon;15;30;12;7;3
-PERF;Aigles de Lyon;21;28;11;8;1
-PERF;Aigles de Lyon;33;32;24;13;2
+PERF;Lions de Paris;7;30;18;5;10
+PERF;Lions de Paris;11;35;16;6;5
+PERF;Lions de Paris;23;30;14;4;1
+PERF;Lions de Paris;34;28;19;8;1
+PERF;Lions de Paris;12;34;21;9;3
+PERF;Aigles de Lyon;3;33;19;2;11
+PERF;Aigles de Lyon;9;32;13;3;4
+PERF;Aigles de Lyon;15;31;11;7;2
+PERF;Aigles de Lyon;21;36;12;8;1
+PERF;Aigles de Lyon;33;32;27;11;3
 MATCH;2026-10-04;Requins de Marseille;Ours de Grenoble;75;79
-PERF;Requins de Marseille;1;33;14;2;8
-PERF;Requins de Marseille;8;31;19;3;4
-PERF;Requins de Marseille;14;30;12;6;3
-PERF;Requins de Marseille;25;29;10;7;2
-PERF;Requins de Marseille;44;32;20;11;1
-PERF;Ours de Grenoble;5;34;16;3;10
-PERF;Ours de Grenoble;10;32;21;4;3
-PERF;Ours de Grenoble;17;30;13;5;2
-PERF;Ours de Grenoble;30;27;9;8;2
-PERF;Ours de Grenoble;50;31;20;14;1
+PERF;Requins de Marseille;1;35;15;5;9
+PERF;Requins de Marseille;8;35;19;5;5
+PERF;Requins de Marseille;14;36;13;7;1
+PERF;Requins de Marseille;25;36;11;7;1
+PERF;Requins de Marseille;44;27;17;14;0
+PERF;Ours de Grenoble;5;28;15;5;11
+PERF;Ours de Grenoble;10;34;21;5;5
+PERF;Ours de Grenoble;17;31;11;8;4
+PERF;Ours de Grenoble;30;33;10;9;1
+PERF;Ours de Grenoble;50;31;22;15;2
+MATCH;2026-10-10;Aigles de Lyon;Requins de Marseille;91;85
+PERF;Aigles de Lyon;3;34;19;4;7
+PERF;Aigles de Lyon;9;31;15;6;5
+PERF;Aigles de Lyon;15;35;15;7;4
+PERF;Aigles de Lyon;21;35;13;6;2
+PERF;Aigles de Lyon;33;32;29;12;0
+PERF;Requins de Marseille;1;29;14;5;11
+PERF;Requins de Marseille;8;34;22;3;4
+PERF;Requins de Marseille;14;34;15;6;1
+PERF;Requins de Marseille;25;30;11;9;1
+PERF;Requins de Marseille;44;34;23;9;0
+MATCH;2026-10-11;Ours de Grenoble;Lions de Paris;80;86
+PERF;Ours de Grenoble;5;30;14;2;10
+PERF;Ours de Grenoble;10;27;22;5;4
+PERF;Ours de Grenoble;17;29;14;4;3
+PERF;Ours de Grenoble;30;36;8;10;2
+PERF;Ours de Grenoble;50;29;22;13;1
+PERF;Lions de Paris;7;33;18;3;7
+PERF;Lions de Paris;11;36;14;5;5
+PERF;Lions de Paris;23;33;14;5;2
+PERF;Lions de Paris;34;33;18;6;1
+PERF;Lions de Paris;12;33;22;9;0
+MATCH;2026-10-17;Lions de Paris;Requins de Marseille;94;90
+PERF;Lions de Paris;7;34;21;4;11
+PERF;Lions de Paris;11;31;17;6;4
+PERF;Lions de Paris;23;28;16;7;4
+PERF;Lions de Paris;34;36;19;10;1
+PERF;Lions de Paris;12;29;21;13;1
+PERF;Requins de Marseille;1;33;17;2;7
+PERF;Requins de Marseille;8;29;23;3;2
+PERF;Requins de Marseille;14;34;16;5;4
+PERF;Requins de Marseille;25;27;14;7;3
+PERF;Requins de Marseille;44;35;20;10;1
+MATCH;2026-10-18;Ours de Grenoble;Aigles de Lyon;77;83
+PERF;Ours de Grenoble;5;28;14;5;8
+PERF;Ours de Grenoble;10;29;24;5;3
+PERF;Ours de Grenoble;17;31;12;7;4
+PERF;Ours de Grenoble;30;33;9;8;2
+PERF;Ours de Grenoble;50;29;18;11;3
+PERF;Aigles de Lyon;3;30;21;3;6
+PERF;Aigles de Lyon;9;28;16;6;4
+PERF;Aigles de Lyon;15;33;13;8;2
+PERF;Aigles de Lyon;21;27;11;8;1
+PERF;Aigles de Lyon;33;32;22;13;1

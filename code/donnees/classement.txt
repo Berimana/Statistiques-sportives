@@ -1,0 +1,6 @@
+# Classement Ligue Universitaire de Basket 2026-2027
+# rang;equipe;victoires;defaites;pourcentage;differentiel
+1;Lions de Paris;3;0;100.0;16
+2;Aigles de Lyon;2;1;66.7;6
+3;Ours de Grenoble;1;2;33.3;-8
+4;Requins de Marseille;0;3;0.0;-14

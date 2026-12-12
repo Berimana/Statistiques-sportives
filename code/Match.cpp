@@ -1,5 +1,8 @@
 #include "Match.h"
 #include "Equipe.h"
+#include "Entraineur.h"
+#include "Joueur.h"
+#include <algorithm>
 #include <stdexcept>
 
 Match::Match(Equipe* domicile, Equipe* exterieur, const std::string& date)
@@ -14,7 +17,7 @@ Match::Match(Equipe* domicile, Equipe* exterieur, const std::string& date)
     if (domicile == nullptr || exterieur == nullptr) {
         throw std::invalid_argument("Match : equipe nulle");
     }
-    if (domicile == exterieur) {
+    if (*domicile == *exterieur) {   // Equipe::operator== (même nom)
         throw std::invalid_argument("Match : une equipe ne peut pas jouer contre elle-meme");
     }
     if (date.size() != 10 || date[4] != '-' || date[7] != '-') {
@@ -33,23 +36,59 @@ const std::vector<PerformanceMatch>& Match::getPerformances() const { return per
 
 // --- Déroulement ---
 void Match::ajouterPerformance(const PerformanceMatch& p) {
+    if (joue) throw std::logic_error("Match deja enregistre : feuille de stats fermee");
+    const Joueur* j = p.getJoueur();
+    bool chezDomicile  = domicile->trouverJoueur(j->getNumero()) == j;
+    bool chezExterieur = exterieur->trouverJoueur(j->getNumero()) == j;
+    if (!chezDomicile && !chezExterieur) {
+        throw std::invalid_argument(j->getNomComplet() + " ne joue dans aucune des deux equipes");
+    }
     performances.push_back(p);   // copie : le match possède ses propres lignes de stats
 }
 
-void Match::enregistrerResultat(int /*scoreDom*/, int /*scoreExt*/) {
-    // TODO Phase 2 : refuser une égalité (pas de match nul au basket), enregistrer les scores,
-    //                mettre joue à true, puis mettre à jour les deux Equipe, leurs Entraineur
-    //                et chaque Joueur via ses PerformanceMatch.
+void Match::enregistrerResultat(int scoreDom, int scoreExt) {
+    if (joue) throw std::logic_error("Match du " + date + " deja enregistre");
+    if (scoreDom < 0 || scoreExt < 0) throw std::invalid_argument("Score negatif");
+    if (scoreDom == scoreExt) throw std::invalid_argument("Pas de match nul au basketball");
+
+    // Cohérence : les points de la feuille de stats doivent égaler le score de chaque équipe
+    if (!performances.empty()) {
+        int totalDom = 0, totalExt = 0;
+        for (const PerformanceMatch& p : performances) {
+            const Joueur* j = p.getJoueur();
+            if (domicile->trouverJoueur(j->getNumero()) == j) totalDom += p.getPoints();
+            else                                              totalExt += p.getPoints();
+        }
+        if (totalDom != scoreDom || totalExt != scoreExt) {
+            throw std::invalid_argument("Feuille de stats incoherente le " + date + " : "
+                + std::to_string(totalDom) + "-" + std::to_string(totalExt) + " au lieu de "
+                + std::to_string(scoreDom) + "-" + std::to_string(scoreExt));
+        }
+    }
+
+    scoreDomicile = scoreDom;
+    scoreExterieur = scoreExt;
+    joue = true;
+
+    // Mise à jour de tous les objets associés
+    domicile->enregistrerResultat(scoreDom, scoreExt);
+    exterieur->enregistrerResultat(scoreExt, scoreDom);
+    if (domicile->getEntraineur())  domicile->getEntraineur()->enregistrerResultat(scoreDom > scoreExt);
+    if (exterieur->getEntraineur()) exterieur->getEntraineur()->enregistrerResultat(scoreExt > scoreDom);
+    for (const PerformanceMatch& p : performances) {
+        p.getJoueur()->ajouterPerformance(p);
+    }
 }
 
 Equipe* Match::getVainqueur() const {
-    // TODO Phase 2 : nullptr si le match n'est pas joué, sinon l'équipe au plus grand score
-    return nullptr;
+    if (!joue) return nullptr;
+    return scoreDomicile > scoreExterieur ? domicile : exterieur;
 }
 
 const PerformanceMatch* Match::meilleurePerformance() const {
-    // TODO Phase 2 : std::max_element sur performances (utilise PerformanceMatch::operator<)
-    return nullptr;
+    if (performances.empty()) return nullptr;
+    // std::max_element utilise PerformanceMatch::operator<
+    return &*std::max_element(performances.begin(), performances.end());
 }
 
 // Le format ISO AAAA-MM-JJ se trie correctement comme une simple chaîne

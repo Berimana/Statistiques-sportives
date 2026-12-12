@@ -60,9 +60,15 @@ std::string Joueur::getNomMaillot() const {
 }
 
 // --- Statistiques ---
-void Joueur::ajouterPerformance(const PerformanceMatch& /*perf*/) {
-    // TODO Phase 2 : ajouter les points, rebonds et passes de perf aux totaux
-    //                et incrémenter matchsJoues.
+void Joueur::ajouterPerformance(const PerformanceMatch& perf) {
+    if (perf.getJoueur() != this) {
+        throw std::invalid_argument("ajouterPerformance : cette ligne concerne un autre joueur");
+    }
+    if (perf.getMinutes() == 0) return;   // resté sur le banc : le match ne compte pas
+    ++matchsJoues;
+    totalPoints  += perf.getPoints();
+    totalRebonds += perf.getRebonds();
+    totalPasses  += perf.getPasses();
 }
 
 double Joueur::moyennePoints() const {
@@ -70,8 +76,9 @@ double Joueur::moyennePoints() const {
 }
 
 double Joueur::evaluation() const {
-    // TODO Phase 2 : évaluation moyenne par match (points + rebonds + passes) / matchs
-    return 0.0;
+    // Évaluation moyenne par match : (points + rebonds + passes) / matchs joués
+    if (matchsJoues == 0) return 0.0;
+    return static_cast<double>(totalPoints + totalRebonds + totalPasses) / matchsJoues;
 }
 
 // --- Polymorphisme ---
